@@ -818,10 +818,23 @@ intro.addEventListener('click', skipIntro);
   }
 })();
 
-// --- Selección de perfil ---
+// --- Selección de perfil (ACTUALIZADO: cambia también la foto de la barra) ---
 document.querySelectorAll('.profile').forEach(p => {
   p.addEventListener('click', () => {
+    // 1. Cambiar el nombre en la barra
     document.getElementById('navName').textContent = p.dataset.name;
+
+    // 2. Cambiar la foto del avatar de la barra de navegación
+    const profileImg = p.querySelector('.avatar img');
+    const navImg = document.querySelector('.nav-avatar img');
+    if (profileImg && profileImg.style.display !== 'none' && profileImg.src) {
+      navImg.src = profileImg.src;
+      navImg.style.display = '';   // Asegurarse de que se vea
+    } else {
+      navImg.style.display = 'none'; // Si no hay foto, ocultar la imagen
+    }
+
+    // 3. Mostrar la página principal
     document.getElementById('profiles').classList.add('hidden');
     document.getElementById('main').classList.remove('hidden');
     window.scrollTo(0, 0);
@@ -947,4 +960,4 @@ document.addEventListener('keydown', e => {
 });
 </script>
 </body>
- </html>
+                                    </html>
