@@ -103,6 +103,7 @@
   .profile:hover { color:#fff; }
 
   .avatar{
+    position:relative;
     width: clamp(90px, 11vw, 150px);
     height: clamp(90px, 11vw, 150px);
     border-radius: 10px;
@@ -111,6 +112,27 @@
     border:3px solid transparent;
     transition: border-color .25s ease, transform .25s ease;
     box-shadow: 0 8px 30px rgba(0,0,0,.5);
+    overflow:hidden;
+  }
+
+  .avatar .avatar-emoji{
+    position:relative;
+    z-index:1;
+    line-height:1;
+  }
+
+  /* La foto se coloca encima del emoji */
+  .avatar img{
+    position:absolute;
+    inset:0;
+    width:100%; height:100%;
+    object-fit: cover;
+    z-index:2;
+    transition: transform .4s ease;
+  }
+
+  .profile:hover .avatar img{
+    transform: scale(1.08);
   }
 
   .profile:hover .avatar{
@@ -164,6 +186,14 @@
     width:32px; height:32px; border-radius:6px;
     background: linear-gradient(135deg,#ff512f,#dd2476);
     display:grid; place-items:center; font-size:16px;
+    overflow:hidden;
+    position:relative;
+  }
+
+  .nav-avatar img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
   }
 
   /* ================= HERO ================= */
@@ -548,18 +578,34 @@
 <div id="profiles" class="hidden">
   <h1>¿Quién está viendo?</h1>
   <div class="profile-list">
-    <button class="profile" data-name="Mi Amor">
-      <div class="avatar av-ella">👸</div>
-      <span>Mi Amor</span>
+
+    <!-- PERFIL 1: MI NIÑA -->
+    <button class="profile" data-name="Mi niña">
+      <div class="avatar av-ella">
+        <span class="avatar-emoji">👸</span>
+        <img src="foto-ella.jpg" alt="Mi niña" onerror="this.style.display='none'">
+      </div>
+      <span>Mi niña</span>
     </button>
+
+    <!-- PERFIL 2: YO -->
     <button class="profile" data-name="Yo">
-      <div class="avatar av-yo">🧑</div>
+      <div class="avatar av-yo">
+        <span class="avatar-emoji">🧑</span>
+        <img src="foto-yo.jpg" alt="Yo" onerror="this.style.display='none'">
+      </div>
       <span>Yo</span>
     </button>
+
+    <!-- PERFIL 3: NOSOTROS -->
     <button class="profile" data-name="Nosotros">
-      <div class="avatar av-nos">💑</div>
+      <div class="avatar av-nos">
+        <span class="avatar-emoji">💑</span>
+        <img src="foto-nosotros.jpg" alt="Nosotros" onerror="this.style.display='none'">
+      </div>
       <span>Nosotros</span>
     </button>
+
   </div>
 </div>
 
@@ -575,8 +621,10 @@
       <span>Mi lista</span>
     </div>
     <div class="nav-user">
-      <div class="nav-avatar">❤</div>
-      <span id="navName">Mi Amor</span>
+      <div class="nav-avatar">
+        <img src="foto-ella.jpg" alt="" onerror="this.style.display='none'">
+      </div>
+      <span id="navName">Mi niña</span>
     </div>
   </nav>
 
@@ -647,7 +695,7 @@
 const CONFIG = {
   // Mensaje que aparece al pulsar "Reproducir"
   carta: `
-    <strong>Para ti.</strong><br><br>
+    <strong>Para ti, mi niña.</strong><br><br>
     Si mi vida fuera una serie, tú serías mi personaje favorito,
     la trama principal y el final feliz.<br><br>
     Gracias por cada capítulo. ❤
@@ -899,4 +947,4 @@ document.addEventListener('keydown', e => {
 });
 </script>
 </body>
-        </html>
+ </html>
