@@ -121,7 +121,6 @@
     line-height:1;
   }
 
-  /* La foto se coloca encima del emoji */
   .avatar img{
     position:absolute;
     inset:0;
@@ -387,6 +386,20 @@
 
   .card:hover .card-emoji{ transform: scale(1.12) rotate(-4deg); }
 
+  /* Imagen de la tarjeta (por encima del emoji, debajo del degradado y el título) */
+  .card-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+  }
+
+  .card:hover .card-img{
+    transform: scale(1.08);
+  }
+
   .card::after{
     content:'';
     position:absolute; inset:0;
@@ -474,6 +487,15 @@
     display:grid; place-items:center;
     font-size: clamp(60px, 9vw, 120px);
     filter: drop-shadow(0 8px 30px rgba(0,0,0,.5));
+  }
+
+  /* Imagen del modal (por encima del emoji) */
+  .modal-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit: cover;
   }
 
   .modal-hero-content{
@@ -665,6 +687,7 @@
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-hero" id="mHero">
       <span class="modal-emoji" id="mEmoji"></span>
+      <img class="modal-img" id="mImg" alt="" style="display:none" onerror="this.style.display='none'">
       <div class="modal-hero-content">
         <h2 id="mTitle"></h2>
         <div class="modal-buttons">
@@ -723,7 +746,7 @@ const ROWS = [
   {
     title: "Seguir viendo conmigo",
     items: [
-      { t:"Nuestra primera cita", e:"🍨", y:"Cap. 1", m:100,
+      { t:"Nuestra primera cita", e:"🍨", img:"primera-cita.jpg", y:"Cap. 1", m:100,
         d:"El día en que todo empezó. Nervios y la certeza absoluta de que algo bueno venía. Repetiría ese dia mil veces." },
       { t:"La primera vez que te reíste así", e:"😄", y:"Cap. 2", m:100,
         d:"Esa risa que me desarmó por completo. La guardo como mi escena favorita de toda la serie." },
@@ -818,23 +841,20 @@ intro.addEventListener('click', skipIntro);
   }
 })();
 
-// --- Selección de perfil (ACTUALIZADO: cambia también la foto de la barra) ---
+// --- Selección de perfil ---
 document.querySelectorAll('.profile').forEach(p => {
   p.addEventListener('click', () => {
-    // 1. Cambiar el nombre en la barra
     document.getElementById('navName').textContent = p.dataset.name;
 
-    // 2. Cambiar la foto del avatar de la barra de navegación
     const profileImg = p.querySelector('.avatar img');
     const navImg = document.querySelector('.nav-avatar img');
     if (profileImg && profileImg.style.display !== 'none' && profileImg.src) {
       navImg.src = profileImg.src;
-      navImg.style.display = '';   // Asegurarse de que se vea
+      navImg.style.display = '';
     } else {
-      navImg.style.display = 'none'; // Si no hay foto, ocultar la imagen
+      navImg.style.display = 'none';
     }
 
-    // 3. Mostrar la página principal
     document.getElementById('profiles').classList.add('hidden');
     document.getElementById('main').classList.remove('hidden');
     window.scrollTo(0, 0);
@@ -875,6 +895,10 @@ ROWS.forEach((row, rIdx) => {
     let html = '';
     if (row.top10 && item.rank) html += `<span class="rank">${item.rank}</span>`;
     html += `<span class="card-emoji">${item.e}</span>`;
+    // Si el item tiene imagen, la mostramos encima del emoji (el emoji queda como respaldo)
+    if (item.img) {
+      html += `<img class="card-img" src="${item.img}" alt="${item.t}" onerror="this.style.display='none'">`;
+    }
     html += `<span class="card-title">${item.t}</span>`;
     card.innerHTML = html;
 
@@ -909,6 +933,17 @@ function openModal(item, grad){
   document.getElementById('mHero').style.setProperty('--g', grad);
   document.getElementById('mEmoji').textContent = item.e || '❤';
   document.getElementById('mTitle').textContent = item.t;
+
+  // Imagen en el modal (si el item tiene img)
+  const mImg = document.getElementById('mImg');
+  if (item.img) {
+    mImg.src = item.img;
+    mImg.alt = item.t;
+    mImg.style.display = 'block';
+  } else {
+    mImg.removeAttribute('src');
+    mImg.style.display = 'none';
+  }
 
   const meta = document.getElementById('mMeta');
   meta.innerHTML = `
@@ -960,4 +995,4 @@ document.addEventListener('keydown', e => {
 });
 </script>
 </body>
-                                    </html>
+ </html>
